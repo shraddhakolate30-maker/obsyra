@@ -357,3 +357,9 @@ Open **`http://localhost:8501`** in your browser. See [`python_obsyra/README.md`
 
 This project is licensed under the **MIT License** — see [`LICENSE`](LICENSE) for full details.
 Copyright (c) 2026 OBSYRA Contributors.
+
+## 🔗 Project Links
+
+- **Live Demo:** Coming Soon
+- **DEV.to Article:** Coming Soon
+- 
