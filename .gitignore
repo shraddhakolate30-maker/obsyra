@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+env/
+
+# Build & compilation output
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Caches & Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.vite/
+
+# Environment & secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local logs & runtime data
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+data/*.db
+data/*.db-wal
+data/*.db-shm
+python_obsyra/data/*.jsonl
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

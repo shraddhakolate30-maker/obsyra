@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">OBSYRA System Architecture</title>
+  <desc id="desc">Monochrome architecture diagram showing OBSYRA React frontend, Express backend API, Gemini agent runner, registered tools, local in-memory execution store, Sentry SDK tracing forwarding to Sentry Cloud, and the parallel Python Streamlit reference app.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A0A0A0"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#707070"/>
+    </marker>
+    <style>
+      .bg { fill: #000000; }
+      .panel { fill: #080808; stroke: #262626; stroke-width: 1.5; rx: 10; }
+      .card { fill: #111111; stroke: #333333; stroke-width: 1.25; rx: 8; }
+      .card-dashed { fill: #0D0D0D; stroke: #383838; stroke-width: 1.25; stroke-dasharray: 5 4; rx: 8; }
+      .title { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 600; fill: #FFFFFF; letter-spacing: 0.04em; }
+      .subtitle { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 12px; fill: #A0A0A0; }
+      .section { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; fill: #707070; letter-spacing: 0.12em; }
+      .label { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; fill: #FFFFFF; }
+      .meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #A0A0A0; }
+      .dim { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; fill: #707070; }
+      .edge { fill: none; stroke: #A0A0A0; stroke-width: 1.5; marker-end: url(#arrow); }
+      .edge-dim { fill: none; stroke: #707070; stroke-width: 1.25; stroke-dasharray: 5 4; marker-end: url(#arrow-dim); }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="680"/>
+
+  <!-- Header -->
+  <text class="title" x="36" y="42">OBSYRA — System Architecture</text>
+  <text class="subtitle" x="36" y="64">See Beyond Execution. · Full-Stack TypeScript Agent Platform + Parallel Python / Streamlit Reference</text>
+  <line x1="36" y1="80" x2="1084" y2="80" stroke="#262626" stroke-width="1"/>
+
+  <!-- Column 1: Frontend -->
+  <rect class="panel" x="36" y="106" width="246" height="404"/>
+  <text class="section" x="54" y="130">FRONTEND · REACT 19 + VITE</text>
+
+  <rect class="card" x="54" y="148" width="210" height="50"/>
+  <text class="label" x="68" y="170">Dashboard</text>
+  <text class="meta" x="68" y="187">8 KPIs · Health · Recent Runs</text>
+
+  <rect class="card" x="54" y="208" width="210" height="50"/>
+  <text class="label" x="68" y="230">Agent Console</text>
+  <text class="meta" x="68" y="247">Live SSE Prompt &amp; Tool UI</text>
+
+  <rect class="card" x="54" y="268" width="210" height="50"/>
+  <text class="label" x="68" y="290">Analytics</text>
+  <text class="meta" x="68" y="307">Latency · Tokens · Filters</text>
+
+  <rect class="card" x="54" y="328" width="210" height="50"/>
+  <text class="label" x="68" y="350">Trace Explorer</text>
+  <text class="meta" x="68" y="367">Span Waterfall · JSON Export</text>
+
+  <rect class="card" x="54" y="388" width="210" height="50"/>
+  <text class="label" x="68" y="410">Python Blueprint</text>
+  <text class="meta" x="68" y="427">Reference Code &amp; Guide</text>
+
+  <rect class="card" x="54" y="448" width="210" height="46"/>
+  <text class="label" x="68" y="469">Settings</text>
+  <text class="meta" x="68" y="484">Prefs · Read-Only Status</text>
+
+  <!-- Column 2: Backend & Agent -->
+  <rect class="panel" x="336" y="106" width="444" height="404"/>
+  <text class="section" x="354" y="130">BACKEND · EXPRESS + TYPESCRIPT (PORT 3000)</text>
+
+  <!-- Express API -->
+  <rect class="card" x="354" y="148" width="408" height="66"/>
+  <text class="label" x="370" y="170">REST &amp; SSE API (server.ts)</text>
+  <text class="meta" x="370" y="188">/api/agent/run-stream (SSE) · /api/agent/reset · /api/health</text>
+  <text class="meta" x="370" y="203">/api/analytics · /api/executions · /api/blueprint</text>
+
+  <!-- Agent Runner -->
+  <rect class="card" x="354" y="236" width="218" height="94"/>
+  <text class="label" x="370" y="259">Agent Runner</text>
+  <text class="meta" x="370" y="276">server/agentRunner.ts</text>
+  <text class="dim" x="370" y="294">Multi-hop loop (max 5 hops)</text>
+  <text class="dim" x="370" y="308">Session step memory &amp; errors</text>
+  <text class="dim" x="370" y="322">Interactions API (gemini-helium)</text>
+
+  <!-- Registered Tools -->
+  <rect class="card" x="588" y="236" width="174" height="94"/>
+  <text class="label" x="602" y="259">Tools Registry</text>
+  <text class="meta" x="602" y="276">calculator</text>
+  <text class="meta" x="602" y="291">get_current_datetime</text>
+  <text class="meta" x="602" y="306">summarize_text</text>
+  <text class="meta" x="602" y="321">basic_research</text>
+
+  <!-- Local SQLite Store -->
+  <rect class="card" x="354" y="354" width="200" height="84"/>
+  <text class="label" x="370" y="377">Execution Store</text>
+  <text class="meta" x="370" y="394">server/database.ts (SQLite)</text>
+  <text class="dim" x="370" y="411">Persisted in data/obsyra.db</text>
+  <text class="dim" x="370" y="425">WAL · Schema v1 · Fallback</text>
+
+  <!-- Sentry Tracing Module -->
+  <rect class="card" x="570" y="354" width="192" height="84"/>
+  <text class="label" x="586" y="377">Sentry Tracing</text>
+  <text class="meta" x="586" y="394">server/sentryTracing.ts</text>
+  <text class="dim" x="586" y="411">@sentry/node · Local spans</text>
+  <text class="dim" x="586" y="425">Strict DSN URL validation</text>
+
+  <!-- Span ops legend -->
+  <text class="dim" x="354" y="468">Traced span operations:</text>
+  <text class="meta" x="354" y="486">gen_ai.invoke_agent  →  gen_ai.chat  |  gen_ai.execute_tool</text>
+
+  <!-- Column 3: External Services -->
+  <rect class="panel" x="834" y="106" width="250" height="404"/>
+  <text class="section" x="852" y="130">EXTERNAL SERVICES</text>
+
+  <rect class="card" x="852" y="160" width="214" height="96"/>
+  <text class="label" x="868" y="185">Google Gemini API</text>
+  <text class="meta" x="868" y="204">@google/genai (Interactions)</text>
+  <text class="dim" x="868" y="222">Active model: gemini-helium</text>
+  <text class="dim" x="868" y="236">Secret: GEMINI_API_KEY</text>
+
+  <rect class="card" x="852" y="274" width="214" height="68"/>
+  <text class="label" x="868" y="298">Google Search Grounding</text>
+  <text class="meta" x="868" y="316">Used by basic_research</text>
+  <text class="dim" x="868" y="331">Returns cited web URLs</text>
+
+  <rect class="card-dashed" x="852" y="362" width="214" height="122"/>
+  <text class="label" x="868" y="387">Sentry Cloud (Optional)</text>
+  <text class="meta" x="868" y="405">Receives traces &amp; errors</text>
+  <text class="dim" x="868" y="423">Secret: SENTRY_DSN</text>
+  <text class="dim" x="868" y="443">Outbound forwarding: YES</text>
+  <text class="dim" x="868" y="458">Cloud read-back API: NO</text>
+  <text class="dim" x="868" y="473">(Dashboard uses local store)</text>
+
+  <!-- Bottom Band: Python Reference App -->
+  <rect class="panel" x="36" y="534" width="1048" height="110"/>
+  <text class="section" x="54" y="558">PARALLEL PYTHON REFERENCE APPLICATION (python_obsyra/ · STREAMLIT PORT 8501)</text>
+
+  <rect class="card" x="54" y="572" width="220" height="54"/>
+  <text class="label" x="68" y="595">Streamlit UI (app.py)</text>
+  <text class="meta" x="68" y="612">Monochrome Chat &amp; Traces</text>
+
+  <rect class="card" x="304" y="572" width="234" height="54"/>
+  <text class="label" x="318" y="595">Python Agent &amp; Tools</text>
+  <text class="meta" x="318" y="612">google-genai · 4 AST/Safe Tools</text>
+
+  <rect class="card" x="568" y="572" width="236" height="54"/>
+  <text class="label" x="582" y="595">Local JSONL Metrics</text>
+  <text class="meta" x="582" y="612">analytics/metrics_store.py</text>
+
+  <rect class="card" x="834" y="572" width="232" height="54"/>
+  <text class="label" x="848" y="595">Sentry Python SDK</text>
+  <text class="meta" x="848" y="612">sentry-sdk · Optional Cloud</text>
+
+  <!-- Connectors -->
+  <line class="edge" x1="282" y1="181" x2="352" y2="181"/>
+  <text class="dim" x="287" y="173">HTTP/SSE</text>
+
+  <line class="edge" x1="463" y1="214" x2="463" y2="234"/>
+  <line class="edge" x1="572" y1="283" x2="586" y2="283"/>
+  <line class="edge" x1="454" y1="330" x2="454" y2="352"/>
+  <line class="edge" x1="540" y1="330" x2="620" y2="352"/>
+  <line class="edge" x1="675" y1="330" x2="675" y2="352"/>
+
+  <!-- Backend to External -->
+  <path class="edge" d="M 572 252 L 800 252 L 800 208 L 850 208"/>
+  <line class="edge" x1="762" y1="308" x2="850" y2="308"/>
+  <line class="edge-dim" x1="762" y1="408" x2="850" y2="408"/>
+  <text class="dim" x="772" y="400">One-way</text>
+
+  <!-- Python internal arrows -->
+  <line class="edge" x1="274" y1="599" x2="302" y2="599"/>
+  <line class="edge" x1="538" y1="599" x2="566" y2="599"/>
+  <line class="edge-dim" x1="804" y1="599" x2="832" y2="599"/>
+</svg>

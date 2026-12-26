@@ -1,0 +1,6 @@
+{
+  "name": "OBSYRA",
+  "description": "See Beyond Execution. Intelligent AI Agent platform powered by Google Gemini with live tool calling, Sentry agent tracing, real-time execution analytics, and a complete modular Python and Streamlit reference codebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
